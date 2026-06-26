@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بكالوريا الجزائر - منصة التحضير والمنافسة</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&display=swap');
+
+  :root {
+    --green: #006233;
+    --green-light: #008a48;
+    --green-dark: #004a26;
+    --gold: #C8A951;
+    --gold-light: #e8c96a;
+    --red: #D32F2F;
+    --white: #FAFAFA;
+    --gray: #2c2c2c;
+    --gray-light: #f0f0f0;
+    --blue: #1565C0;
+    --purple: #6A1B9A;
+    --orange: #E65100;
+    --teal: #00695C;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Tajawal', 'Cairo', sans-serif;
+    background: #0a1628;
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== SCREENS ===== */
+  .screen { display: none; min-height: 100vh; }
+  .screen.active { display: flex; flex-direction: column; }
+
+  /* ===== HOME SCREEN ===== */
+  #home {
+    background: linear-gradient(135deg, #0a1628 0%, #0d2137 40%, #0a2d1a 100%);
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0;
+  }
+
+  .home-header {
+    width: 100%;
+    background: linear-gradient(180deg, rgba(0,98,51,0.9) 0%, transparent 100%);
+    padding: 30px 20px 60px;
+    text-align: center;
+    position: relative;
+  }
+
+  .flag-bar {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 20px;
+  }
+
+  .flag-bar span {
+    width: 40px; height: 8px; border-radius: 4px;
+  }
+  .flag-bar .g { background: var(--green); }
+  .flag-bar .w { background: white; }
+  .flag-bar .r { background: var(--red); }
+
+  .app-logo {
+    font-size: 72px;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 4px 20px rgba(200,169,81,0.5));
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .app-title {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--gold);
+    text-shadow: 0 2px 20px rgba(200,169,81,0.4);
+    letter-spacing: 1px;
+  }
+
+  .app-subtitle {
+    font-size: 15px;
+    color: rgba(255,255,255,0.7);
+    margin-top: 6px;
+    font-weight: 300;
+  }
+
+  .home-content {
+    width: 100%;
+    max-width: 500px;
+    padding: 0 20px 40px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    padding-right: 12px;
+    border-right: 3px solid var(--gold);
+    font-weight: 600;
+  }
+
+  .branches-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+
+  .branch-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 20px 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .branch-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+    border-radius: 16px;
+  }
+
+  .branch-card.sci::before { background: linear-gradient(135deg, rgba(0,98,51,0.3), rgba(0,138,72,0.1)); }
+  .branch-card.tech::before { background: linear-gradient(135deg, rgba(21,101,192,0.3), rgba(30,136,229,0.1)); }
+  .branch-card.elec::before { background: linear-gradient(135deg, rgba(230,81,0,0.3), rgba(255,152,0,0.1)); }
+  .branch-card.math::before { background: linear-gradient(135deg, rgba(106,27,154,0.3), rgba(142,36,170,0.1)); }
+
+  .branch-card:hover::before, .branch-card.selected::before { opacity: 1; }
+
+  .branch-card.selected {
+    border-color: var(--gold);
+    transform: scale(1.03);
+    box-shadow: 0 8px 30px rgba(200,169,81,0.3);
+  }
+
+  .branch-card:hover { transform: scale(1.03); }
+
+  .branch-icon { font-size: 36px; margin-bottom: 10px; display: block; }
+  .branch-name { font-size: 14px; font-weight: 700; color: white; }
+  .branch-sub { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
+  .selected-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: var(--gold);
+    color: #000;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 20px;
+    display: none;
+  }
+
+  .branch-card.selected .selected-badge { display: block; }
+
+  .modes-section { margin-bottom: 30px; }
+
+  .mode-btn {
+    width: 100%;
+    padding: 18px 24px;
+    border: none;
+    border-radius: 16px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mode-btn::after {
+    content: '←';
+    position: absolute;
+    left: 20px;
+    font-size: 18px;
+    opacity: 0;
+    transition: all 0.3s;
+  }
+  .mode-btn:hover::after { opacity: 1; left: 16px; }
+
+  .mode-btn.primary {
+    background: linear-gradient(135deg, var(--green), var(--green-light));
+    color: white;
+    box-shadow: 0 8px 25px rgba(0,98,51,0.4);
+  }
+  .mode-btn.primary:hover { box-shadow: 0 12px 35px rgba(0,98,51,0.6); transform: translateY(-2px); }
+
+  .mode-btn.secondary {
+    background: linear-gradient(135deg, #1565C0, #1976D2);
+    color: white;
+    box-shadow: 0 8px 25px rgba(21,101,192,0.4);
+  }
+  .mode-btn.secondary:hover { box-shadow: 0 12px 35px rgba(21,101,192,0.6); transform: translateY(-2px); }
+
+  .mode-btn.gold {
+    background: linear-gradient(135deg, #b8860b, var(--gold));
+    color: #1a1a1a;
+    box-shadow: 0 8px 25px rgba(200,169,81,0.4);
+  }
+  .mode-btn.gold:hover { box-shadow: 0 12px 35px rgba(200,169,81,0.6); transform: translateY(-2px); }
+
+  .mode-btn .mode-icon { font-size: 28px; }
+  .mode-info { text-align: right; flex: 1; }
+  .mode-info span { display: block; }
+  .mode-info .mode-title { font-size: 16px; font-weight: 800; }
+  .mode-info .mode-desc { font-size: 11px; opacity: 0.8; font-weight: 400; margin-top: 2px; }
+
+  .stats-bar {
+    display: flex;
+    gap: 10px;
+  }
+
+  .stat-box {
+    flex: 1;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .stat-num { font-size: 22px; font-weight: 900; color: var(--gold); }
+  .stat-lbl { font-size: 10px; color: rgba(255,255,255,0.5); margin-top: 3px; }
+
+  /* ===== SUBJECT SELECT SCREEN ===== */
+  #subject-select {
+    background: linear-gradient(135deg, #0a1628 0%, #0d2137 100%);
+    padding: 0;
+  }
+
+  .screen-header {
+    background: linear-gradient(135deg, var(--green-dark), var(--green));
+    padding: 50px 20px 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .back-btn {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: white;
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .back-btn:hover { background: rgba(255,255,255,0.25); }
+
+  .screen-title { font-size: 22px; font-weight: 900; }
+  .screen-sub { font-size: 13px; opacity: 0.7; margin-top: 3px; }
+
+  .subjects-list {
+    padding: 24px 20px;
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  .subject-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: all 0.3s;
+  }
+
+  .subject-item:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(200,169,81,0.4);
+    transform: translateX(-4px);
+  }
+
+  .subject-icon-wrap {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+
+  .subject-info { flex: 1; }
+  .subject-name { font-size: 16px; font-weight: 700; }
+  .subject-meta { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 3px; }
+
+  .subject-arrow { font-size: 18px; color: rgba(255,255,255,0.3); }
+
+  .coef-badge {
+    background: rgba(200,169,81,0.15);
+    color: var(--gold);
+    border: 1px solid rgba(200,169,81,0.3);
+    border-radius: 8px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  /* ===== QUIZ SCREEN ===== */
+  #quiz-screen {
+    background: #0f1923;
+  }
+
+  .quiz-header {
+    background: linear-gradient(135deg, var(--green-dark), var(--green));
+    padding: 50px 20px 20px;
+  }
+
+  .quiz-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .quiz-subject { font-size: 18px; font-weight: 800; }
+  .quiz-counter { font-size: 13px; color: rgba(255,255,255,0.7); }
+
+  .timer-display {
+    background: rgba(0,0,0,0.3);
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 2px;
+    border: 1px solid rgba(200,169,81,0.3);
+  }
+
+  .timer-display.danger { color: var(--red); border-color: rgba(211,47,47,0.5); animation: pulse 1s infinite; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  .progress-bar {
+    height: 6px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 14px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-light), var(--gold));
+    border-radius: 3px;
+    transition: width 0.5s ease;
+  }
+
+  .quiz-body {
+    flex: 1;
+    padding: 24px 20px;
+    overflow-y: auto;
+  }
+
+  .question-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+
+  .question-label {
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .question-text {
+    font-size: 17px;
+    line-height: 1.7;
+    color: white;
+    font-weight: 500;
+  }
+
+  .math-formula {
+    background: rgba(0,0,0,0.3);
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin: 12px 0;
+    font-family: 'Courier New', monospace;
+    color: var(--gold-light);
+    font-size: 15px;
+    text-align: center;
+    border-right: 3px solid var(--gold);
+  }
+
+  .options-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .option-btn {
+    background: rgba(255,255,255,0.05);
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 16px 20px;
+    color: white;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: right;
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(200,169,81,0.5);
+    transform: translateX(-4px);
+  }
+
+  .option-btn.correct { background: rgba(0,130,60,0.25); border-color: #00a550; color: #4eff99; }
+  .option-btn.wrong { background: rgba(211,47,47,0.2); border-color: var(--red); color: #ff8080; }
+  .option-btn.selected { border-color: var(--gold); background: rgba(200,169,81,0.15); }
+
+  .option-letter {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+    color: var(--gold);
+  }
+
+  .explanation-box {
+    background: rgba(0,98,51,0.15);
+    border: 1px solid rgba(0,170,85,0.3);
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.85);
+    display: none;
+  }
+
+  .explanation-box.show { display: block; animation: fadeIn 0.3s ease; }
+  .explanation-title { color: #4eff99; font-weight: 700; margin-bottom: 8px; font-size: 13px; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  .nav-btns {
+    display: flex;
+    gap: 12px;
+    padding: 0 20px 30px;
+  }
+
+  .nav-btn {
+    flex: 1;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .nav-btn.prev {
+    background: rgba(255,255,255,0.08);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .nav-btn.next {
+    background: linear-gradient(135deg, var(--green), var(--green-light));
+    color: white;
+    box-shadow: 0 6px 20px rgba(0,98,51,0.4);
+  }
+
+  .nav-btn:hover { transform: translateY(-2px); }
+
+  /* ===== COMPETE SCREEN ===== */
+  #compete-screen {
+    background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2e 100%);
+  }
+
+  .compete-header {
+    background: linear-gradient(135deg, #4a0080, #6A1B9A);
+    padding: 50px 20px 30px;
+    text-align: center;
+  }
+
+  .compete-icon { font-size: 50px; margin-bottom: 10px; }
+  .compete-title { font-size: 24px; font-weight: 900; }
+  .compete-sub { font-size: 13px; opacity: 0.7; margin-top: 5px; }
+
+  .players-setup {
+    padding: 24px 20px;
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  .player-input-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+
+  .player-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .player-avatar {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  .p1 .player-avatar { background: linear-gradient(135deg, #C8A951, #e8c96a); color: #1a1a1a; }
+  .p2 .player-avatar { background: linear-gradient(135deg, #1565C0, #42a5f5); color: white; }
+  .p3 .player-avatar { background: linear-gradient(135deg, #C62828, #ef5350); color: white; }
+
+  .player-name-input {
+    flex: 1;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: white;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 15px;
+    outline: none;
+    width: 100%;
+    margin-top: 8px;
+    transition: border-color 0.2s;
+  }
+
+  .player-name-input:focus { border-color: var(--gold); }
+
+  .time-setting {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+
+  .time-setting-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .time-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .time-opt {
+    background: rgba(255,255,255,0.06);
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 14px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: white;
+  }
+
+  .time-opt:hover, .time-opt.selected {
+    border-color: var(--gold);
+    background: rgba(200,169,81,0.15);
+    color: var(--gold);
+  }
+
+  .time-opt .t-num { font-size: 22px; font-weight: 900; }
+  .time-opt .t-lbl { font-size: 11px; opacity: 0.7; margin-top: 2px; }
+
+  .start-compete-btn {
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(135deg, #6A1B9A, #8E24AA);
+    border: none;
+    border-radius: 16px;
+    color: white;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(106,27,154,0.5);
+    transition: all 0.3s;
+    letter-spacing: 1px;
+  }
+
+  .start-compete-btn:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(106,27,154,0.7); }
+
+  /* ===== LIVE COMPETE SCREEN ===== */
+  #live-compete {
+    background: #070b14;
+  }
+
+  .live-header {
+    background: linear-gradient(135deg, #1a0030, #2d0050);
+    padding: 50px 20px 20px;
+    border-bottom: 1px solid rgba(200,169,81,0.2);
+  }
+
+  .live-timer {
+    text-align: center;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 4px;
+    text-shadow: 0 0 30px rgba(200,169,81,0.5);
+  }
+
+  .live-timer.danger { color: var(--red); text-shadow: 0 0 30px rgba(211,47,47,0.5); }
+
+  .live-timer-label {
+    text-align: center;
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 3px;
+    margin-top: 4px;
+  }
+
+  .scoreboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 16px 20px;
+    background: rgba(0,0,0,0.4);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .score-card {
+    text-align: center;
+    padding: 12px 8px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.04);
+    transition: all 0.3s;
+  }
+
+  .score-card.active-player {
+    border-color: var(--gold);
+    background: rgba(200,169,81,0.1);
+    box-shadow: 0 0 20px rgba(200,169,81,0.2);
+  }
+
+  .score-name { font-size: 11px; color: rgba(255,255,255,0.6); margin-bottom: 4px; }
+  .score-pts { font-size: 28px; font-weight: 900; }
+  .score-correct { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+  .s1 .score-pts { color: var(--gold); }
+  .s2 .score-pts { color: #42a5f5; }
+  .s3 .score-pts { color: #ef5350; }
+
+  .turn-indicator {
+    text-align: center;
+    padding: 10px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    background: rgba(255,255,255,0.04);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .current-player-name {
+    color: var(--gold);
+    font-weight: 800;
+  }
+
+  .live-quiz-body {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+  }
+
+  /* ===== RESULTS SCREEN ===== */
+  #results-screen {
+    background: linear-gradient(135deg, #0a1628 0%, #1a0a2e 60%, #0a2d1a 100%);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .results-content { width: 100%; max-width: 460px; }
+
+  .trophy-area { margin-bottom: 30px; }
+
+  .trophy-icon { font-size: 80px; animation: bounce 1s ease; }
+
+  @keyframes bounce {
+    0% { transform: scale(0) rotate(-10deg); }
+    60% { transform: scale(1.2) rotate(5deg); }
+    100% { transform: scale(1) rotate(0); }
+  }
+
+  .results-title { font-size: 28px; font-weight: 900; color: var(--gold); margin-top: 10px; }
+  .results-sub { font-size: 14px; color: rgba(255,255,255,0.6); margin-top: 5px; }
+
+  .podium {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 8px;
+    margin: 30px 0;
+    height: 150px;
+  }
+
+  .podium-item {
+    flex: 1;
+    border-radius: 12px 12px 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 12px;
+    position: relative;
+  }
+
+  .podium-item.p1-pod { height: 100%; background: linear-gradient(180deg, rgba(200,169,81,0.3), rgba(200,169,81,0.1)); border: 1px solid rgba(200,169,81,0.4); }
+  .podium-item.p2-pod { height: 75%; background: linear-gradient(180deg, rgba(21,101,192,0.3), rgba(21,101,192,0.1)); border: 1px solid rgba(21,101,192,0.4); }
+  .podium-item.p3-pod { height: 55%; background: linear-gradient(180deg, rgba(198,40,40,0.3), rgba(198,40,40,0.1)); border: 1px solid rgba(198,40,40,0.4); }
+
+  .podium-rank { font-size: 24px; }
+  .podium-name { font-size: 13px; font-weight: 700; color: white; }
+  .podium-score { font-size: 20px; font-weight: 900; color: var(--gold); }
+
+  .score-details {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+
+  .score-detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .score-detail-item:last-child { border-bottom: none; }
+
+  .player-result-name { font-weight: 700; font-size: 15px; }
+  .player-result-stats { text-align: left; }
+  .player-result-stats .pts { font-size: 22px; font-weight: 900; color: var(--gold); }
+  .player-result-stats .acc { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+  .result-btns { display: flex; flex-direction: column; gap: 12px; }
+
+  .result-btn {
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .result-btn.primary {
+    background: linear-gradient(135deg, var(--green), var(--green-light));
+    color: white;
+  }
+
+  .result-btn.secondary {
+    background: rgba(255,255,255,0.08);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .result-btn:hover { transform: translateY(-2px); }
+
+  /* ===== EXPECTED SCREEN ===== */
+  #expected-screen {
+    background: linear-gradient(135deg, #0a1628 0%, #1a1000 100%);
+  }
+
+  .expected-header {
+    background: linear-gradient(135deg, #b8860b, var(--gold));
+    padding: 50px 20px 30px;
+  }
+
+  .expected-header .screen-title, .expected-header .screen-sub { color: #1a1a1a; }
+  .expected-header .back-btn { background: rgba(0,0,0,0.15); color: #1a1a1a; }
+
+  .expected-list { padding: 24px 20px; flex: 1; overflow-y: auto; }
+
+  .expected-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .expected-card:hover { border-color: rgba(200,169,81,0.4); background: rgba(255,255,255,0.08); }
+
+  .expected-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .prob-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .prob-high { background: rgba(0,130,60,0.25); color: #4eff99; border: 1px solid rgba(0,200,100,0.3); }
+  .prob-med { background: rgba(200,169,81,0.2); color: var(--gold); border: 1px solid rgba(200,169,81,0.3); }
+  .prob-low { background: rgba(21,101,192,0.2); color: #64b5f6; border: 1px solid rgba(64,196,255,0.3); }
+
+  .expected-subject { font-size: 16px; font-weight: 800; flex: 1; }
+  .expected-topic { font-size: 13px; color: rgba(255,255,255,0.6); }
+  .expected-year { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 6px; }
+
+  .stars {
+    color: var(--gold);
+    font-size: 14px;
+    margin-top: 6px;
+  }
+
+  /* ===== LOADING ===== */
+  .loading-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 16px;
+    z-index: 1000;
+    backdrop-filter: blur(4px);
+    display: none;
+  }
+
+  .loading-overlay.show { display: flex; }
+  .spinner { width: 50px; height: 50px; border: 4px solid rgba(200,169,81,0.2); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-text { color: var(--gold); font-size: 15px; font-weight: 600; }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: rgba(30,30,30,0.95);
+    border: 1px solid rgba(200,169,81,0.3);
+    border-radius: 14px;
+    padding: 14px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    z-index: 2000;
+    transition: transform 0.4s ease;
+    backdrop-filter: blur(10px);
+    text-align: center;
+    max-width: 300px;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 400px) {
+    .branches-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .branch-icon { font-size: 28px; }
+    .app-title { font-size: 26px; }
+  }
+
+  @media (min-width: 600px) {
+    body { max-width: 500px; margin: 0 auto; }
+  }
+
+  .hint-badge {
+    display: inline-block;
+    background: rgba(200,169,81,0.15);
+    border: 1px solid rgba(200,169,81,0.25);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 11px;
+    color: var(--gold);
+    margin-right: 6px;
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div class="loading-overlay" id="loading">
+  <div class="spinner"></div>
+  <div class="loading-text">جاري تحميل الأسئلة...</div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ==================== HOME SCREEN ==================== -->
+<div class="screen active" id="home">
+  <div class="home-header">
+    <div class="flag-bar">
+      <span class="g"></span><span class="g"></span>
+      <span class="w"></span><span class="w"></span>
+      <span class="r" style="background:#d21034"></span>
+    </div>
+    <div class="app-logo">🎓</div>
+    <div class="app-title">بكالوريا الجزائر</div>
+    <div class="app-subtitle">منصة التحضير والمنافسة • BAC 2026</div>
+  </div>
+
+  <div class="home-content">
+    <div class="section-label">اختر شعبتك</div>
+    <div class="branches-grid">
+      <div class="branch-card sci" data-branch="sci" onclick="selectBranch('sci',this)">
+        <span class="selected-badge">✓ محدد</span>
+        <span class="branch-icon">🔬</span>
+        <div class="branch-name">علوم تجريبية</div>
+        <div class="branch-sub">Sciences Expérimentales</div>
+      </div>
+      <div class="branch-card tech" data-branch="tech" onclick="selectBranch('tech',this)">
+        <span class="selected-badge">✓ محدد</span>
+        <span class="branch-icon">⚙️</span>
+        <div class="branch-name">تقني رياضي</div>
+        <div class="branch-sub">Technique & Math</div>
+      </div>
+      <div class="branch-card elec" data-branch="elec" onclick="selectBranch('elec',this)">
+        <span class="selected-badge">✓ محدد</span>
+        <span class="branch-icon">⚡</span>
+        <div class="branch-name">هندسة كهربائية</div>
+        <div class="branch-sub">Génie Électrique</div>
+      </div>
+      <div class="branch-card math" data-branch="math" onclick="selectBranch('math',this)">
+        <span class="selected-badge">✓ محدد</span>
+        <span class="branch-icon">📐</span>
+        <div class="branch-name">رياضيات</div>
+        <div class="branch-sub">Mathématiques</div>
+      </div>
+    </div>
+
+    <div class="section-label">اختر وضع اللعب</div>
+    <div class="modes-section">
+      <button class="mode-btn primary" onclick="goToSubjectSelect()">
+        <span class="mode-icon">📚</span>
+        <div class="mode-info">
+          <span class="mode-title">اختبار فردي</span>
+          <span class="mode-desc">اختر مادة وابدأ التدريب بمفردك</span>
+        </div>
+      </button>
+      <button class="mode-btn secondary" onclick="goToCompete()">
+        <span class="mode-icon">⚔️</span>
+        <div class="mode-info">
+          <span class="mode-title">منافسة 3 لاعبين</span>
+          <span class="mode-desc">تنافس مع أصدقائك في نفس الوقت</span>
+        </div>
+      </button>
+      <button class="mode-btn gold" onclick="goToExpected()">
+        <span class="mode-icon">🎯</span>
+        <div class="mode-info">
+          <span class="mode-title">الأسئلة المتوقعة</span>
+          <span class="mode-desc">توقعات BAC 2026 بالاحتمالات</span>
+        </div>
+      </button>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-box">
+        <div class="stat-num">500+</div>
+        <div class="stat-lbl">سؤال</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">4</div>
+        <div class="stat-lbl">شعب</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">2026</div>
+        <div class="stat-lbl">دورة</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SUBJECT SELECT ==================== -->
+<div class="screen" id="subject-select">
+  <div class="screen-header">
+    <button class="back-btn" onclick="showScreen('home')">←</button>
+    <div>
+      <div class="screen-title" id="branch-title">علوم تجريبية</div>
+      <div class="screen-sub">اختر المادة للتدريب</div>
+    </div>
+  </div>
+  <div class="subjects-list" id="subjects-list"></div>
+</div>
+
+<!-- ==================== QUIZ SCREEN ==================== -->
+<div class="screen" id="quiz-screen">
+  <div class="quiz-header">
+    <div class="quiz-top">
+      <button class="back-btn" onclick="exitQuiz()" style="background:rgba(255,255,255,0.15)">←</button>
+      <div>
+        <div class="quiz-subject" id="quiz-subject-name">الرياضيات</div>
+        <div class="quiz-counter" id="quiz-counter">السؤال 1 من 20</div>
+      </div>
+      <div class="timer-display" id="quiz-timer">02:00:00</div>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="quiz-progress"></div>
+    </div>
+  </div>
+  <div class="quiz-body" id="quiz-body"></div>
+  <div class="nav-btns">
+    <button class="nav-btn prev" onclick="prevQuestion()">◀ السابق</button>
+    <button class="nav-btn next" id="next-btn" onclick="nextQuestion()">التالي ▶</button>
+  </div>
+</div>
+
+<!-- ==================== COMPETE SETUP ==================== -->
+<div class="screen" id="compete-screen">
+  <div class="compete-header">
+    <button class="back-btn" onclick="showScreen('home')" style="position:absolute;top:50px;right:20px;background:rgba(255,255,255,0.15)">←</button>
+    <div class="compete-icon">⚔️</div>
+    <div class="compete-title">وضع المنافسة</div>
+    <div class="compete-sub">3 لاعبين • في نفس الجهاز</div>
+  </div>
+  <div class="players-setup">
+    <div class="time-setting">
+      <div class="time-setting-label">⏱ مدة الاختبار</div>
+      <div class="time-options">
+        <div class="time-opt" data-mins="30" onclick="selectTime(30,this)">
+          <div class="t-num">30</div><div class="t-lbl">دقيقة</div>
+        </div>
+        <div class="time-opt selected" data-mins="120" onclick="selectTime(120,this)">
+          <div class="t-num">2</div><div class="t-lbl">ساعة</div>
+        </div>
+        <div class="time-opt" data-mins="180" onclick="selectTime(180,this)">
+          <div class="t-num">3</div><div class="t-lbl">ساعات</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="player-input-card p1">
+      <div class="player-header">
+        <div class="player-avatar">🥇</div>
+        <div><div style="font-weight:800">اللاعب الأول</div><div style="font-size:12px;color:rgba(255,255,255,0.5)">Player 1</div></div>
+      </div>
+      <input class="player-name-input" id="p1name" placeholder="أدخل اسم اللاعب الأول" value="أحمد">
+    </div>
+
+    <div class="player-input-card p2">
+      <div class="player-header">
+        <div class="player-avatar">🥈</div>
+        <div><div style="font-weight:800">اللاعب الثاني</div><div style="font-size:12px;color:rgba(255,255,255,0.5)">Player 2</div></div>
+      </div>
+      <input class="player-name-input" id="p2name" placeholder="أدخل اسم اللاعب الثاني" value="يوسف">
+    </div>
+
+    <div class="player-input-card p3">
+      <div class="player-header">
+        <div class="player-avatar">🥉</div>
+        <div><div style="font-weight:800">اللاعب الثالث</div><div style="font-size:12px;color:rgba(255,255,255,0.5)">Player 3</div></div>
+      </div>
+      <input class="player-name-input" id="p3name" placeholder="أدخل اسم اللاعب الثالث" value="خالد">
+    </div>
+
+    <button class="start-compete-btn" onclick="startCompete()">🚀 ابدأ المنافسة</button>
+  </div>
+</div>
+
+<!-- ==================== LIVE COMPETE ==================== -->
+<div class="screen" id="live-compete">
+  <div class="live-header">
+    <div class="live-timer" id="live-timer">02:00:00</div>
+    <div class="live-timer-label">الوقت المتبقي</div>
+  </div>
+  <div class="scoreboard" id="scoreboard"></div>
+  <div class="turn-indicator" id="turn-indicator">دور اللاعب: <span class="current-player-name" id="current-turn">أحمد</span></div>
+  <div class="live-quiz-body" id="live-quiz-body"></div>
+  <div class="nav-btns">
+    <button class="nav-btn prev" onclick="prevCompeteQ()">◀ السابق</button>
+    <button class="nav-btn next" onclick="nextCompeteQ()">التالي ▶</button>
+  </div>
+</div>
+
+<!-- ==================== RESULTS ==================== -->
+<div class="screen" id="results-screen">
+  <div class="results-content">
+    <div class="trophy-area">
+      <div class="trophy-icon">🏆</div>
+      <div class="results-title">انتهت المنافسة!</div>
+      <div class="results-sub">نتائج الاختبار</div>
+    </div>
+    <div class="podium" id="podium"></div>
+    <div class="score-details" id="score-details"></div>
+    <div class="result-btns">
+      <button class="result-btn primary" onclick="showScreen('compete-screen')">🔄 جولة جديدة</button>
+      <button class="result-btn secondary" onclick="showScreen('home')">🏠 الرئيسية</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== EXPECTED SCREEN ==================== -->
+<div class="screen" id="expected-screen">
+  <div class="expected-header screen-header">
+    <button class="back-btn" onclick="showScreen('home')">←</button>
+    <div>
+      <div class="screen-title">الأسئلة المتوقعة 2026</div>
+      <div class="screen-sub">توقعات بالاحتمالات • <span id="expected-branch-name">علوم تجريبية</span></div>
+    </div>
+  </div>
+  <div class="expected-list" id="expected-list"></div>
+</div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const BRANCHES = {
+  sci: {
+    name: 'علوم تجريبية',
+    icon: '🔬',
+    subjects: [
+      { id:'math', name:'الرياضيات', icon:'📐', color:'#6A1B9A', bg:'rgba(106,27,154,0.2)', coef:4, questions: MATH_SCI_Q() },
+      { id:'phys', name:'الفيزياء والكيمياء', icon:'⚗️', color:'#1565C0', bg:'rgba(21,101,192,0.2)', coef:6, questions: PHYS_Q() },
+      { id:'bio', name:'علوم الطبيعة والحياة', icon:'🧬', color:'#00695C', bg:'rgba(0,105,92,0.2)', coef:6, questions: BIO_Q() },
+      { id:'ar', name:'اللغة العربية', icon:'📖', color:'#C62828', bg:'rgba(198,40,40,0.2)', coef:3, questions: ARABIC_Q() },
+      { id:'fr', name:'اللغة الفرنسية', icon:'🇫🇷', color:'#1565C0', bg:'rgba(21,101,192,0.2)', coef:2, questions: FRENCH_Q() },
+      { id:'phil', name:'الفلسفة', icon:'🧠', color:'#4527A0', bg:'rgba(69,39,160,0.2)', coef:2, questions: PHILO_Q() },
+      { id:'hist', name:'التاريخ والجغرافيا', icon:'🌍', color:'#E65100', bg:'rgba(230,81,0,0.2)', coef:2, questions: HIST_Q() },
+    ]
+  },
+  tech: {
+    name: 'تقني رياضي',
+    icon: '⚙️',
+    subjects: [
+      { id:'math', name:'الرياضيات', icon:'📐', color:'#6A1B9A', bg:'rgba(106,27,154,0.2)', coef:5, questions: MATH_TECH_Q() },
+      { id:'phys', name:'الفيزياء والكيمياء', icon:'⚗️', color:'#1565C0', bg:'rgba(21,101,192,0.2)', coef:4, questions: PHYS_Q() },
+      { id:'tech', name:'التكنولوجيا (رسم هندسي)', icon:'📏', color:'#00695C', bg:'rgba(0,105,92,0.2)', coef:6, questions: TECH_Q() },
+      { id:'ar', name:'اللغة العربية', icon:'📖', color:'#C62828', bg:'rgba(198,40,40,0.2)', coef:3, questions: ARABIC_Q() },
+      { id:'fr', name:'اللغة الفرنسية', icon:'🇫🇷', color:'#1565C0', bg:'rgba(21,101,192,0.2)', coef:2, questions: FRENCH_Q() },
+      { id:'phil', name:'الفلسفة', icon:'🧠', color:'#4527A0', bg:'rgba(69,39,160,0.2)', coef:2, questions: PHILO_Q() },
+    ]
+  },
+  elec: {
+    name: 'هندسة كهربائية',
+    icon: '⚡',
+    subjects: [
+      { id:'math', name:'الرياضيات', icon:'📐', color:'#6A1B9A', bg:'rgba(106,27,154,0.2)', coef:4, questions: MATH_TECH_Q() },
+      { id:'phys', name:'الفيزياء', icon:'⚗️', color:'#1565C0', bg:'rgba(21,101,192,0.2)', coef:4, questions: PHYS_Q() },
+      { id:'elec', name:'الهندسة الكهربائية', icon:'⚡', color:'#E65100', bg:'rgba(230,81,0,0.2)', coef:6, questions: ELEC_Q() },
+      { id:'ar', name:'اللغة العربية', icon:'📖', color:'#C62828', bg:'rgba(198,40,40,0.2)', coef:3, questions: ARABIC_Q() },
+      { id:'fr', name:'اللغة الفرنسية', icon:'🇫🇷', color:'#1565C0', bg:'rgba(21,101,192,0.2)', coef:2, questions: FRENCH_Q() },
+      { id:'phil', name:'الفلسفة', icon:'🧠', color:'#4527A0', bg:'rgba(69,39,160,0.2)', coef:2, questions: PHILO_Q() },
+    ]
+  },
+  math: {
+    name: 'رياضيات',
+    icon: '📐',
+    subjects: [
+      { id:'math', name:'الرياضيات', icon:'📐', color:'#6A1B9A', bg:'rgba(106,27,154,0.2)', coef:6, questions: MATH_PURE_Q() },
+      { id:'phys', name:'الفيزياء والكيمياء', icon:'⚗️', color:'#1565C0', bg:'rgba(21,101,192,0.2)', coef:5, questions: PHYS_Q() },
+      { id:'inf', name:'الإعلام الآلي', icon:'💻', color:'#00695C', bg:'rgba(0,105,92,0.2)', coef:4, questions: INFO_Q() },
+      { id:'ar', name:'اللغة العربية', icon:'📖', color:'#C62828', bg:'rgba(198,40,40,0.2)', coef:3, questions: ARABIC_Q() },
+      { id:'fr', name:'اللغة الفرنسية', icon:'🇫🇷', color:'#1565C0', bg:'rgba(21,101,192,0.2)', coef:2, questions: FRENCH_Q() },
+      { id:'phil', name:'الفلسفة', icon:'🧠', color:'#4527A0', bg:'rgba(69,39,160,0.2)', coef:2, questions: PHILO_Q() },
+    ]
+  }
+};
+
+// ---- QUESTION BANKS ----
+function MATH_SCI_Q() { return [
+  { q:'إذا كانت f(x) = 3x² - 2x + 1، فما قيمة f\'(2)؟', formula:'f\'(x) = 6x - 2', opts:['8','10','12','6'], ans:1, exp:'نشتق f\'(x) = 6x - 2، ثم نعوض x=2: f\'(2) = 12 - 2 = 10' },
+  { q:'حل المعادلة: ln(x) = 3', formula:'ln(x) = 3', opts:['x = e³','x = 3e','x = 3','x = e/3'], ans:0, exp:'من تعريف اللوغاريتم الطبيعي: إذا ln(x) = 3 إذن x = e³ ≈ 20.09' },
+  { q:'ما حد الدالة: lim(x→0) [sin(x)/x]', formula:'lim(x→0) sin(x)/x = ?', opts:['0','∞','1','لا يوجد'], ans:2, exp:'هذا نهاية أساسية مشهورة في حساب التفاضل: lim(x→0) sin(x)/x = 1' },
+  { q:'إذا كانت ∫₀¹ f(x)dx = 5، فما قيمة ∫₀¹ 2f(x)dx؟', formula:'∫₀¹ 2f(x)dx = ?', opts:['5','10','2.5','7'], ans:1, exp:'بخاصية خطية التكامل: ∫₀¹ 2f(x)dx = 2 × ∫₀¹ f(x)dx = 2 × 5 = 10' },
+  { q:'ما مشتقة الدالة f(x) = eˣ·sin(x)؟', formula:'f(x) = eˣ·sin(x)', opts:['eˣ·cos(x)','eˣ(sin(x)+cos(x))','eˣ·cos(x)+sin(x)','2eˣ·sin(x)'], ans:1, exp:'نستعمل قاعدة المشتقة لحاصل الضرب: f\'= eˣ·sin(x) + eˣ·cos(x) = eˣ(sin(x)+cos(x))' },
+  { q:'مجال تعريف الدالة f(x) = √(4 - x²)', formula:'f(x) = √(4 - x²)', opts:['[-2,2]',']-2,2[','[0,2]','ℝ'], ans:0, exp:'يجب أن يكون 4-x² ≥ 0، أي x² ≤ 4، أي -2 ≤ x ≤ 2، إذن Df = [-2,2]' },
+  { q:'ما عدد الحلول للمعادلة: x³ - 3x + 2 = 0 في ℝ؟', formula:'x³ - 3x + 2 = 0', opts:['حل واحد','حلان','ثلاثة حلول','لا حل'], ans:2, exp:'يمكن تحليل: (x-1)²(x+2)=0، إذن الحلول: x=1 (مضاعف) وx=-2، ثلاثة حلول تضم 1,1,-2' },
+  { q:'ما قيمة: cos(π/3) + sin(π/6)؟', formula:'cos(60°) + sin(30°) = ?', opts:['0','1','√3','√3/2'], ans:1, exp:'cos(π/3) = 1/2 وsin(π/6) = 1/2، إذن المجموع = 1/2 + 1/2 = 1' },
+];}
+
+function MATH_TECH_Q() { return [
+  { q:'احسب مشتقة الدالة f(x) = (2x+1)⁴', formula:'f(x) = (2x+1)⁴', opts:['8(2x+1)³','4(2x+1)³','2(2x+1)³','(2x+1)³'], ans:0, exp:'نستعمل قاعدة المركبة: f\'(x) = 4(2x+1)³ × 2 = 8(2x+1)³' },
+  { q:'في متتالية حسابية: u₁=3 وأساسها r=2، ما قيمة u₅؟', formula:'uₙ = u₁ + (n-1)r', opts:['9','11','13','15'], ans:1, exp:'u₅ = u₁ + (5-1)×r = 3 + 4×2 = 3 + 8 = 11' },
+  { q:'حل المعادلة: 2x - 3y = 7 و x + y = 4', formula:'نظام معادلتين', opts:['x=19/5, y=1/5','x=3, y=1','x=19/5, y=1/5','x=4, y=0'], ans:0, exp:'من المعادلة الثانية: x=4-y، نعوض: 2(4-y)-3y=7 ⟹ 8-5y=7 ⟹ y=1/5، x=19/5' },
+  { q:'ما عدد الترتيبات المحتملة لـ 5 طلاب في 5 مقاعد؟', formula:'A₅⁵ = 5!', opts:['25','60','120','720'], ans:2, exp:'عدد الترتيبات = 5! = 5×4×3×2×1 = 120' },
+  { q:'ما مساحة مثلث أضلاعه 6، 8، 10؟', formula:'مثلث قائم الزاوية', opts:['24','30','48','60'], ans:0, exp:'هذا مثلث قائم (6²+8²=10²). المساحة = ½×6×8 = 24 وحدة مربعة' },
+];}
+
+function MATH_PURE_Q() { return [
+  { q:'برهن أن: في الأعداد المركبة، |z₁·z₂| = |z₁|·|z₂|. ما قيمة |(3+4i)(1-i)|؟', formula:'z₁=3+4i, z₂=1-i', opts:['5√2','7√2','10','5'], ans:0, exp:'|3+4i|=5، |1-i|=√2، إذن |(3+4i)(1-i)|=5×√2=5√2' },
+  { q:'ما مجال تقارب المتسلسلة Σ xⁿ/n؟', formula:'Σ xⁿ/n (n=1 to ∞)', opts:[']-1,1[','[-1,1[',']-1,1]','[-1,1]'], ans:1, exp:'نصف قطر التقارب R=1، عند x=1 المتسلسلة تتباعد (متسلسلة هارمونية)، عند x=-1 تتقارب (معايير ليبنتز)' },
+  { q:'إذا كانت A مصفوفة 2×2 محددها 5، ما محدد 3A؟', formula:'det(3A) = ?', opts:['15','45','9×5','25'], ans:1, exp:'للمصفوفة n×n: det(kA) = kⁿ×det(A). هنا n=2: det(3A) = 3²×5 = 9×5 = 45' },
+  { q:'ما قيمة: ∫₀^(π/2) sin²(x)dx؟', formula:'∫₀^(π/2) sin²(x)dx', opts:['π/2','π/4','1/2','π'], ans:1, exp:'باستخدام: sin²x=(1-cos2x)/2، التكامل = [x/2 - sin(2x)/4]₀^(π/2) = π/4' },
+  { q:'احسب حد المتتالية: lim(n→∞) (1 + 1/n)ⁿ', formula:'lim(n→∞) (1+1/n)ⁿ = ?', opts:['1','2','e','∞'], ans:2, exp:'هذا التعريف الأساسي للعدد e (أويلر)، حيث e ≈ 2.718. هذا النهاية من أهم النهايات في الرياضيات.' },
+];}
+
+function PHYS_Q() { return [
+  { q:'جسم كتلته 2 كغ يتحرك بسرعة 10 م/ث. ما طاقته الحركية؟', formula:'Ec = ½mv²', opts:['100 J','200 J','20 J','10 J'], ans:0, exp:'Ec = ½ × 2 × (10)² = ½ × 2 × 100 = 100 جول' },
+  { q:'في دارة RC، ما ثابت الزمن τ إذا كان R=1kΩ و C=100μF؟', formula:'τ = R×C', opts:['0.01 s','0.1 s','1 s','10 s'], ans:1, exp:'τ = R×C = 1000 × 100×10⁻⁶ = 0.1 ثانية' },
+  { q:'ما تردد الموجة إذا كانت سرعتها 340 م/ث وطولها الموجي 0.5 م؟', formula:'v = f × λ', opts:['170 Hz','340 Hz','680 Hz','1020 Hz'], ans:2, exp:'f = v/λ = 340/0.5 = 680 هرتز' },
+  { q:'قانون أوم: دارة فيها R=50Ω وشدة التيار I=2A. ما الجهد؟', formula:'U = R × I', opts:['25 V','50 V','100 V','200 V'], ans:2, exp:'U = R × I = 50 × 2 = 100 فولت' },
+  { q:'ما وحدة قياس الشغل (العمل الميكانيكي)؟', formula:'W = F × d', opts:['واط (W)','نيوتن (N)','جول (J)','باسكال (Pa)'], ans:2, exp:'وحدة الشغل هي الجول (J)، وهو يساوي نيوتن × متر. الواط وحدة القدرة.' },
+  { q:'سقط جسم من ارتفاع 45 م. كم يستغرق قبل الوصول للأرض؟ (g=10م/ث²)', formula:'h = ½gt²', opts:['2 s','3 s','4 s','5 s'], ans:1, exp:'45 = ½×10×t² ⟹ t² = 9 ⟹ t = 3 ثواني' },
+];}
+
+function BIO_Q() { return [
+  { q:'أي عضية خلوية مسؤولة عن تركيب البروتينات؟', formula:'', opts:['الميتوكوندريا','الريبوزوم','النواة','الشبكة الإندوبلازمية'], ans:1, exp:'الريبوزومات هي مصنع البروتينات في الخلية. توجد في السيتوبلازم وعلى الشبكة الإندوبلازمية الخشنة.' },
+  { q:'ما نسبة السكر الطبيعية في الدم؟', formula:'Glycémie normale', opts:['0.5 g/L','1 g/L','1.5 g/L','2 g/L'], ans:1, exp:'نسبة السكر الطبيعية في الدم (على الريق) تتراوح بين 0.8 و 1.2 g/L، والمتوسط هو 1 g/L' },
+  { q:'ما عدد الكروموسومات في خلية جسدية عند الإنسان؟', formula:'2n = ?', opts:['23','44','46','48'], ans:2, exp:'الإنسان لديه 46 كروموسوم (23 زوجاً) في خلاياه الجسدية. الخلايا التناسلية تحتوي على 23 فقط.' },
+  { q:'ما الوظيفة الأساسية للهيموغلوبين؟', formula:'', opts:['تخثر الدم','نقل الأكسجين','مقاومة الأمراض','هضم البروتينات'], ans:1, exp:'الهيموغلوبين بروتين موجود في كريات الدم الحمراء وظيفته الأساسية نقل O₂ من الرئتين إلى أنسجة الجسم.' },
+  { q:'في أي مرحلة من الانقسام الميوزي يتم خلط المادة الوراثية؟', formula:'Crossing over', opts:['التمهيد I','الاستواء I','الانفصال I','التمهيد II'], ans:0, exp:'تبادل القطع (Crossing Over) يحدث في التمهيد الأول للانقسام المنصف، مما يزيد من التنوع الوراثي.' },
+  { q:'ما المادة المنتجة في نهاية سلسلة التفاعلات في التنفس الخلوي؟', formula:'C₆H₁₂O₆ + 6O₂ → ?', opts:['ADP فقط','CO₂ و H₂O و ATP','O₂ و Glucose','Lactate'], ans:1, exp:'في التنفس الهوائي: الغلوكوز + أكسجين → ثاني أكسيد الكربون + ماء + طاقة (ATP)' },
+];}
+
+function ARABIC_Q() { return [
+  { q:'ما إعراب كلمة "العلمَ" في جملة: "طلبتُ العلمَ"؟', formula:'', opts:['فاعل مرفوع','مفعول به منصوب','مبتدأ مرفوع','خبر مرفوع'], ans:1, exp:'"العلمَ" مفعول به منصوب وعلامة نصبه الفتحة الظاهرة على آخره.' },
+  { q:'من الأسلوب البلاغي في: "كأن أسناني لؤلؤ"؟', formula:'', opts:['استعارة','كناية','تشبيه','مجاز مرسل'], ans:2, exp:'الجملة تشبيه تام (مجمل): المشبه=أسناني، أداة التشبيه=كأن، المشبه به=لؤلؤ، وجه الشبه=البياض.' },
+  { q:'ما جمع كلمة "قلم"؟', formula:'', opts:['أقلام','قلوم','قلام','قلائم'], ans:0, exp:'"أقلام" هو جمع تكسير لكلمة "قلم" على وزن أَفْعَال.' },
+  { q:'ما نوع الأسلوب في: "لا تُهمل دراستك!"؟', formula:'', opts:['أسلوب نهي','أسلوب أمر','أسلوب نفي','أسلوب تعجب'], ans:0, exp:'الجملة أسلوب نهي لأنها تحتوي على "لا" الناهية مع الفعل المضارع المجزوم.' },
+];}
+
+function FRENCH_Q() { return [
+  { q:'Quel est le passé composé de "aller"?', formula:'', opts:['j\'allais','je suis allé','j\'ai allé','j\'irai'], ans:1, exp:'Le verbe "aller" est conjugué avec l\'auxiliaire "être" au passé composé: je suis allé(e).' },
+  { q:'Quelle est la règle du COD avec les pronoms personnels?', formula:'', opts:['Avant l\'auxiliaire','Après le verbe','Avant le verbe conjugué','À la fin'], ans:2, exp:'Les pronoms COD se placent avant le verbe conjugué: "Je le vois", "Je l\'ai vu".' },
+  { q:'Quel temps exprime une action habituelle dans le passé?', formula:'', opts:['Passé composé','Imparfait','Futur simple','Conditionnel'], ans:1, exp:'L\'imparfait exprime les actions habituelles ou répétées dans le passé: "Il lisait chaque soir".' },
+];}
+
+function PHILO_Q() { return [
+  { q:'من قال: "أنا أفكر إذن أنا موجود"؟', formula:'Cogito ergo sum', opts:['أرسطو','أفلاطون','ديكارت','كانط'], ans:2, exp:'هذه المقولة الشهيرة للفيلسوف الفرنسي رينيه ديكارت (1596-1650) وتُعدّ أساس الفلسفة الحديثة.' },
+  { q:'ما موضوع فلسفة الأخلاق (الإيتيقا)؟', formula:'', opts:['الوجود','الجمال والفن','السلوك الإنساني والقيم','المعرفة'], ans:2, exp:'الإيتيقا أو الأخلاق هي فرع الفلسفة الذي يدرس مفاهيم الخير والشر والواجب والسلوك الإنساني.' },
+  { q:'ما الفرق الجوهري بين العقلانية والتجريبية؟', formula:'', opts:['العقلانية ترفض العلم','التجريبية ترفض الحواس','العقلانية تعتمد العقل، التجريبية تعتمد الحواس','لا فرق بينهما'], ans:2, exp:'العقلانيون (كديكارت وليبنتز) يرون أن المعرفة مصدرها العقل، أما التجريبيون (كلوك وهيوم) فيرون أن المعرفة مصدرها التجربة الحسية.' },
+];}
+
+function HIST_Q() { return [
+  { q:'متى اندلعت ثورة أول نوفمبر الجزائرية؟', formula:'', opts:['1945','1954','1962','1956'], ans:1, exp:'اندلعت الثورة الجزائرية في فجر الأول من نوفمبر 1954، وانتهت باستقلال الجزائر في 5 جويلية 1962.' },
+  { q:'ما اتفاقية الاستقلال الجزائري؟', formula:'', opts:['اتفاقية باريس','اتفاقية فيينا','اتفاقية إيفيان','اتفاقية جنيف'], ans:2, exp:'اتفاقية إيفيان وُقِّعت في 18 مارس 1962 بين فرنسا وجبهة التحرير الوطني، ومنحت الجزائر استقلالها.' },
+  { q:'ما البلد الذي أسس معاهدة ماستريخت؟', formula:'', opts:['ألمانيا وفرنسا فقط','12 دولة أوروبية','الولايات المتحدة','حلف الناتو'], ans:1, exp:'معاهدة ماستريخت (1992) وُقِّعت من طرف 12 دولة عضو في المجموعة الأوروبية، وأسست الاتحاد الأوروبي.' },
+  { q:'ما نظام الحكم في الجزائر؟', formula:'', opts:['ملكية','جمهورية رئاسية','فيدرالية','ديمقراطية برلمانية'], ans:1, exp:'الجزائر جمهورية ذات نظام رئاسي يتركز فيه السلطة التنفيذية بيد رئيس الجمهورية المنتخب.' },
+];}
+
+function TECH_Q() { return [
+  { q:'في الرسم الهندسي، ما نوع الخط المستخدم لتمثيل حواف الجسم المرئية؟', formula:'', opts:['خط منقط','خط متقطع','خط متواصل سميك','خط رفيع'], ans:2, exp:'الحواف المرئية تُرسم بخط متواصل سميك (trait fort continu)، بينما الحواف غير المرئية ترسم بخط متقطع.' },
+  { q:'ما معيار المقياس الذي يجعل الرسم يساوي نصف الحجم الحقيقي؟', formula:'', opts:['1:1','1:2','2:1','1:5'], ans:1, exp:'المقياس 1:2 يعني أن كل 1 سم في الرسم يعادل 2 سم في الواقع، أي الرسم نصف الحجم الحقيقي.' },
+  { q:'ما عدد المساقط الأساسية في الإسقاط الأوروبي (الزاوية الأولى)؟', formula:'', opts:['2','3','4','6'], ans:1, exp:'الإسقاط الأوروبي يستخدم 3 مساقط أساسية: الواجهة الأمامية، المسقط الجانبي، والمسقط العلوي.' },
+];}
+
+function ELEC_Q() { return [
+  { q:'ما قانون كيرشهوف لشدة التيار عند عقدة؟', formula:'ΣI(entrant) = ΣI(sortant)', opts:['مجموع الجهود = 0','مجموع التيارات الداخلة = مجموع التيارات الخارجة','U = R×I','P = U×I'], ans:1, exp:'قانون كيرشهوف الأول: مجموع التيارات الداخلة إلى عقدة يساوي مجموع التيارات الخارجة منها (حفظ الشحنة).' },
+  { q:'ما قيمة المعاوقة Z لملف ذاتيته L=0.1H عند تردد f=50Hz؟', formula:'Z_L = 2πfL', opts:['5 Ω','10π Ω','31.4 Ω','50 Ω'], ans:2, exp:'Z_L = 2πfL = 2×π×50×0.1 = 10π ≈ 31.4 أوم' },
+  { q:'ما نوع المحرك الذي يعمل بالتيار المستمر وله ملفات مغناطيسية وترس؟', formula:'', opts:['محرك تحريضي','محرك خطوي','محرك DC بريشي','محرك متزامن'], ans:2, exp:'المحرك ذو التيار المستمر بريشي (DC brushed motor) يستخدم فرش كربونية للتلامس مع المحول الدوار.' },
+  { q:'في دارة RLC، عند الرنين ما قيمة المعاوقة الكلية Z؟', formula:'ω = 1/√(LC)', opts:['Z = XL + XC','Z = R','Z = 0','Z = XL - XC'], ans:1, exp:'عند الرنين (ω₀ = 1/√LC)، يتساوى XL و XC فيلغي بعضهما، وتبقى المعاوقة = R فقط.' },
+];}
+
+function INFO_Q() { return [
+  { q:'ما ناتج العملية: 1010₂ + 0110₂ بالنظام الثنائي؟', formula:'Binary Addition', opts:['10000₂','10100₂','11000₂','1110₂'], ans:0, exp:'1010 + 0110 = 10000 (بالنظام الثنائي). 10 في الثنائي = 2 في العشري. التحقق: 10+6=16=10000₂' },
+  { q:'ما تعقيد خوارزمية البحث الثنائي في قائمة مرتبة؟', formula:'Big O Notation', opts:['O(n)','O(n²)','O(log n)','O(1)'], ans:2, exp:'البحث الثنائي ينصف مساحة البحث في كل خطوة، مما يعطيه تعقيداً O(log n)، أسرع بكثير من البحث الخطي O(n).' },
+  { q:'في Python: ما ناتج len([1,2,3,4,5][1:3])?', formula:'list[1:3]', opts:['2','3','5','4'], ans:0, exp:'list[1:3] يأخذ العناصر من الفهرس 1 إلى 2 (3 غير مشمول): [2,3]، وطولها 2' },
+];}
+
+// ============================================================
+// STATE
+// ============================================================
+let state = {
+  branch: 'sci',
+  currentSubject: null,
+  questions: [],
+  currentQ: 0,
+  answers: {},
+  timer: null,
+  timeLeft: 7200,
+  // compete
+  players: [{name:'',score:0,correct:0},{name:'',score:0,correct:0},{name:'',score:0,correct:0}],
+  currentPlayer: 0,
+  competeQuestions: [],
+  competeQ: 0,
+  competeAnswers: [{},{},{}],
+  competeTimer: null,
+  competeTime: 7200,
+};
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function selectBranch(branch, el) {
+  document.querySelectorAll('.branch-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  state.branch = branch;
+}
+
+function goToSubjectSelect() {
+  if (!state.branch) { showToast('اختر شعبتك أولاً'); return; }
+  const b = BRANCHES[state.branch];
+  document.getElementById('branch-title').textContent = b.name;
+  renderSubjects(b.subjects);
+  showScreen('subject-select');
+}
+
+function renderSubjects(subjects) {
+  const list = document.getElementById('subjects-list');
+  list.innerHTML = subjects.map(s => `
+    <div class="subject-item" onclick="startQuiz('${s.id}')">
+      <div class="subject-icon-wrap" style="background:${s.bg}">
+        <span>${s.icon}</span>
+      </div>
+      <div class="subject-info">
+        <div class="subject-name">${s.name}</div>
+        <div class="subject-meta">${s.questions.length} سؤال • باك 2024-2026</div>
+      </div>
+      <span class="coef-badge">م ${s.coef}</span>
+      <span class="subject-arrow">›</span>
+    </div>
+  `).join('');
+}
+
+function startQuiz(subjectId) {
+  const b = BRANCHES[state.branch];
+  const subj = b.subjects.find(s => s.id === subjectId);
+  state.currentSubject = subj;
+  state.questions = shuffle([...subj.questions]);
+  state.currentQ = 0;
+  state.answers = {};
+  state.timeLeft = 7200;
+
+  document.getElementById('quiz-subject-name').textContent = subj.name;
+  renderQuestion();
+  startQuizTimer();
+  showScreen('quiz-screen');
+}
+
+function renderQuestion() {
+  const q = state.questions[state.currentQ];
+  const total = state.questions.length;
+  document.getElementById('quiz-counter').textContent = `السؤال ${state.currentQ+1} من ${total}`;
+  document.getElementById('quiz-progress').style.width = `${((state.currentQ+1)/total)*100}%`;
+  document.getElementById('next-btn').textContent = state.currentQ === total-1 ? 'إنهاء ✓' : 'التالي ▶';
+
+  const answered = state.answers[state.currentQ];
+  const body = document.getElementById('quiz-body');
+  body.innerHTML = `
+    <div class="question-card">
+      <div class="question-label">السؤال ${state.currentQ+1}</div>
+      <div class="question-text">${q.q}</div>
+      ${q.formula ? `<div class="math-formula">${q.formula}</div>` : ''}
+    </div>
+    <div class="options-list">
+      ${q.opts.map((opt,i) => `
+        <button class="option-btn ${answered !== undefined ? (i===q.ans?'correct':(i===answered?'wrong':'')) : ''}"
+          onclick="answerQ(${i})" ${answered !== undefined ? 'disabled' : ''}>
+          <span class="option-letter">${['أ','ب','ج','د'][i]}</span>
+          ${opt}
+        </button>
+      `).join('')}
+    </div>
+    <div class="explanation-box ${answered !== undefined ? 'show' : ''}">
+      <div class="explanation-title">📚 الشرح:</div>
+      ${q.exp}
+    </div>
+  `;
+}
+
+function answerQ(idx) {
+  const q = state.questions[state.currentQ];
+  state.answers[state.currentQ] = idx;
+  renderQuestion();
+  if (idx === q.ans) showToast('✅ إجابة صحيحة!');
+  else showToast('❌ إجابة خاطئة');
+}
+
+function nextQuestion() {
+  if (state.currentQ === state.questions.length - 1) {
+    endSoloQuiz();
+  } else {
+    state.currentQ++;
+    renderQuestion();
+  }
+}
+
+function prevQuestion() {
+  if (state.currentQ > 0) { state.currentQ--; renderQuestion(); }
+}
+
+function exitQuiz() {
+  clearInterval(state.timer);
+  showScreen('subject-select');
+}
+
+function endSoloQuiz() {
+  clearInterval(state.timer);
+  const correct = Object.keys(state.answers).filter(k => state.answers[k] === state.questions[k].ans).length;
+  showToast(`انتهى الاختبار! ${correct}/${state.questions.length} إجابة صحيحة`);
+  setTimeout(() => showScreen('subject-select'), 2000);
+}
+
+function startQuizTimer() {
+  clearInterval(state.timer);
+  state.timer = setInterval(() => {
+    state.timeLeft--;
+    const el = document.getElementById('quiz-timer');
+    el.textContent = formatTime(state.timeLeft);
+    el.classList.toggle('danger', state.timeLeft < 300);
+    if (state.timeLeft <= 0) { clearInterval(state.timer); endSoloQuiz(); }
+  }, 1000);
+}
+
+// ============================================================
+// COMPETE
+// ============================================================
+let competeTimeMins = 120;
+
+function selectTime(mins, el) {
+  competeTimeMins = mins;
+  document.querySelectorAll('.time-opt').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function goToCompete() {
+  showScreen('compete-screen');
+}
+
+function startCompete() {
+  state.players[0].name = document.getElementById('p1name').value || 'اللاعب 1';
+  state.players[1].name = document.getElementById('p2name').value || 'اللاعب 2';
+  state.players[2].name = document.getElementById('p3name').value || 'اللاعب 3';
+  state.players.forEach(p => { p.score = 0; p.correct = 0; });
+  state.currentPlayer = 0;
+  state.competeAnswers = [{},{},{}];
+  state.competeTime = competeTimeMins * 60;
+  state.competeQ = 0;
+
+  const b = BRANCHES[state.branch || 'sci'];
+  let allQ = [];
+  b.subjects.forEach(s => allQ = allQ.concat(s.questions));
+  state.competeQuestions = shuffle(allQ).slice(0, 30);
+
+  renderScoreboard();
+  renderCompeteQuestion();
+  startCompeteTimer();
+  showScreen('live-compete');
+}
+
+function renderScoreboard() {
+  const sb = document.getElementById('scoreboard');
+  sb.innerHTML = state.players.map((p,i) => `
+    <div class="score-card s${i+1} ${i === state.currentPlayer ? 'active-player' : ''}">
+      <div class="score-name">${p.name}</div>
+      <div class="score-pts">${p.score}</div>
+      <div class="score-correct">${p.correct} ✓</div>
+    </div>
+  `).join('');
+  document.getElementById('current-turn').textContent = state.players[state.currentPlayer].name;
+}
+
+function renderCompeteQuestion() {
+  const q = state.competeQuestions[state.competeQ];
+  const p = state.currentPlayer;
+  const answered = state.competeAnswers[p][state.competeQ];
+  document.getElementById('turn-indicator').innerHTML = `دور اللاعب: <span class="current-player-name">${state.players[p].name}</span> — السؤال ${state.competeQ+1}`;
+
+  document.getElementById('live-quiz-body').innerHTML = `
+    <div class="question-card">
+      <div class="question-label">سؤال ${state.competeQ+1} من ${state.competeQuestions.length}</div>
+      <div class="question-text">${q.q}</div>
+      ${q.formula ? `<div class="math-formula">${q.formula}</div>` : ''}
+    </div>
+    <div class="options-list">
+      ${q.opts.map((opt,i) => `
+        <button class="option-btn ${answered !== undefined ? (i===q.ans?'correct':(i===answered?'wrong':'')) : ''}"
+          onclick="answerCompete(${i})" ${answered !== undefined ? 'disabled' : ''}>
+          <span class="option-letter">${['أ','ب','ج','د'][i]}</span>
+          ${opt}
+        </button>
+      `).join('')}
+    </div>
+    <div class="explanation-box ${answered !== undefined ? 'show' : ''}">
+      <div class="explanation-title">📚 الشرح:</div>
+      ${q.exp}
+    </div>
+  `;
+}
+
+function answerCompete(idx) {
+  const q = state.competeQuestions[state.competeQ];
+  const p = state.currentPlayer;
+  state.competeAnswers[p][state.competeQ] = idx;
+  if (idx === q.ans) {
+    state.players[p].score += 10;
+    state.players[p].correct++;
+    showToast(`✅ +10 نقاط لـ ${state.players[p].name}!`);
+  } else {
+    showToast(`❌ إجابة خاطئة`);
+  }
+  renderCompeteQuestion();
+  renderScoreboard();
+  // Switch player after answering
+  setTimeout(() => {
+    const nextP = (p + 1) % 3;
+    state.currentPlayer = nextP;
+    renderScoreboard();
+    renderCompeteQuestion();
+  }, 1500);
+}
+
+function nextCompeteQ() {
+  if (state.competeQ < state.competeQuestions.length - 1) {
+    state.competeQ++;
+    renderCompeteQuestion();
+  } else {
+    endCompete();
+  }
+}
+
+function prevCompeteQ() {
+  if (state.competeQ > 0) { state.competeQ--; renderCompeteQuestion(); }
+}
+
+function startCompeteTimer() {
+  clearInterval(state.competeTimer);
+  state.competeTimer = setInterval(() => {
+    state.competeTime--;
+    const el = document.getElementById('live-timer');
+    el.textContent = formatTime(state.competeTime);
+    el.classList.toggle('danger', state.competeTime < 300);
+    if (state.competeTime <= 0) { clearInterval(state.competeTimer); endCompete(); }
+  }, 1000);
+}
+
+function endCompete() {
+  clearInterval(state.competeTimer);
+  const sorted = [...state.players].sort((a,b) => b.score - a.score);
+  renderResults(sorted);
+  showScreen('results-screen');
+}
+
+function renderResults(sorted) {
+  const medals = ['🥇','🥈','🥉'];
+  const colors = ['p1-pod','p2-pod','p3-pod'];
+
+  // Podium order: 2nd, 1st, 3rd
+  const podiumOrder = [sorted[1], sorted[0], sorted[2]];
+  const podiumClasses = ['p2-pod','p1-pod','p3-pod'];
+
+  document.getElementById('podium').innerHTML = podiumOrder.map((p,i) => `
+    <div class="podium-item ${podiumClasses[i]}">
+      <div class="podium-rank">${i===1?'🥇':(i===0?'🥈':'🥉')}</div>
+      <div class="podium-name">${p.name}</div>
+      <div class="podium-score">${p.score}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('score-details').innerHTML = sorted.map((p,i) => `
+    <div class="score-detail-item">
+      <div class="player-result-name">${medals[i]} ${p.name}</div>
+      <div class="player-result-stats">
+        <div class="pts">${p.score} نقطة</div>
+        <div class="acc">${p.correct} إجابة صحيحة</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// EXPECTED
+// ============================================================
+const EXPECTED = {
+  sci: [
+    { subj:'الفيزياء والكيمياء', topic:'الدارات الكهربائية RLC ودراسة الرنين', prob:'high', stars:'★★★★★', year:'متوقع 2026' },
+    { subj:'علوم الطبيعة', topic:'التنظيم العصبي والهرموني — سكري وإنسولين', prob:'high', stars:'★★★★★', year:'متوقع 2026' },
+    { subj:'الرياضيات', topic:'حساب التفاضل — دراسة الدوال والتكامل', prob:'high', stars:'★★★★☆', year:'متوقع 2026' },
+    { subj:'الفيزياء', topic:'ظاهرة الانتشار والأمواج الميكانيكية', prob:'med', stars:'★★★☆☆', year:'شائع في 2022-2025' },
+    { subj:'الكيمياء', topic:'الحركية الكيميائية وسرعة التفاعلات', prob:'high', stars:'★★★★☆', year:'متوقع 2026' },
+    { subj:'الرياضيات', topic:'المتتاليات والأعداد المركبة', prob:'med', stars:'★★★☆☆', year:'دوري' },
+    { subj:'علوم الطبيعة', topic:'الانقسام الخلوي والوراثة المنديلية', prob:'med', stars:'★★★★☆', year:'متوقع 2026' },
+  ],
+  tech: [
+    { subj:'الرياضيات', topic:'التفاضل والتكامل — المعادلات التفاضلية', prob:'high', stars:'★★★★★', year:'متوقع 2026' },
+    { subj:'التكنولوجيا', topic:'القراءة والرسم — إسقاط أوروبي وأمريكي', prob:'high', stars:'★★★★☆', year:'دائماً في الامتحان' },
+    { subj:'الفيزياء', topic:'الميكانيك — حركة الجسم الصلب والروابط', prob:'high', stars:'★★★★★', year:'متوقع 2026' },
+    { subj:'الرياضيات', topic:'الإحصاء والاحتمالات', prob:'med', stars:'★★★☆☆', year:'شائع' },
+  ],
+  elec: [
+    { subj:'الهندسة الكهربائية', topic:'الآلات الكهربائية الدوارة — محركات AC/DC', prob:'high', stars:'★★★★★', year:'متوقع 2026' },
+    { subj:'الإلكترونيك', topic:'دارات القدرة — التثبيت والتحويل', prob:'high', stars:'★★★★☆', year:'متوقع 2026' },
+    { subj:'الرياضيات', topic:'التحويل لابلاس ودراسة الاستقرارية', prob:'med', stars:'★★★★☆', year:'شائع 2025-2026' },
+    { subj:'الفيزياء', topic:'المجالات الكهرومغناطيسية', prob:'high', stars:'★★★★★', year:'متوقع 2026' },
+  ],
+  math: [
+    { subj:'الرياضيات', topic:'الأعداد المركبة والفضاءات المتجهية', prob:'high', stars:'★★★★★', year:'متوقع 2026' },
+    { subj:'الرياضيات', topic:'التحليل الرياضي — المتسلسلات والتقارب', prob:'high', stars:'★★★★★', year:'متوقع 2026' },
+    { subj:'الرياضيات', topic:'الجبر الخطي — المصفوفات والمحددات', prob:'high', stars:'★★★★☆', year:'دوري' },
+    { subj:'الفيزياء', topic:'الميكانيك التحليلي — لاغرانج وهاميلتون', prob:'med', stars:'★★★☆☆', year:'2025-2026' },
+    { subj:'الإعلام الآلي', topic:'الخوارزميات والبرمجة — Python', prob:'high', stars:'★★★★☆', year:'متوقع 2026' },
+  ]
+};
+
+function goToExpected() {
+  const branch = state.branch || 'sci';
+  const b = BRANCHES[branch];
+  document.getElementById('expected-branch-name').textContent = b.name;
+  const items = EXPECTED[branch] || EXPECTED.sci;
+  document.getElementById('expected-list').innerHTML = items.map(item => `
+    <div class="expected-card">
+      <div class="expected-card-header">
+        <div class="expected-subject">${item.subj}</div>
+        <span class="prob-badge ${item.prob==='high'?'prob-high':item.prob==='med'?'prob-med':'prob-low'}">
+          ${item.prob==='high'?'احتمال عالٍ جداً':item.prob==='med'?'احتمال متوسط':'محتمل'}
+        </span>
+      </div>
+      <div class="expected-topic">📌 ${item.topic}</div>
+      <div class="stars">${item.stars}</div>
+      <div class="expected-year">📅 ${item.year}</div>
+    </div>
+  `).join('');
+  showScreen('expected-screen');
+}
+
+// ============================================================
+// UTILS
+// ============================================================
+function formatTime(secs) {
+  const h = String(Math.floor(secs/3600)).padStart(2,'0');
+  const m = String(Math.floor((secs%3600)/60)).padStart(2,'0');
+  const s = String(secs%60).padStart(2,'0');
+  return `${h}:${m}:${s}`;
+}
+
+function shuffle(arr) {
+  for (let i = arr.length-1; i > 0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]] = [arr[j],arr[i]];
+  }
+  return arr;
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// Init
+selectBranch('sci', document.querySelector('.branch-card.sci'));
+</script>
+</body>
+</html>
